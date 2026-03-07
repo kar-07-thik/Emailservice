@@ -1,18 +1,34 @@
 const express = require("express")
 const app = express()
+const CORS = require("cors")
+app.use(CORS())
+app.use(express.json())
 const nodemailer = require("nodemailer");
 
-// Create a transporter using Ethereal test credentials.
-// For production, replace with your actual SMTP server details.
-const transporter = nodemailer.createTransport({
-    host: "smtp.ethereal.email",
-    port: 587,
-    secure: false, // Use true for port 465, false for port 587
-    auth: {
-        user: "maddison53@ethereal.email",
-        pass: "jn7jnAPss4f63QBp6D",
-    },
-});
+app.post("/Sentinfo", async (req, res) => {
+    console.log(req.body)
+    try {
+        const transporter = nodemailer.createTransport({
+            service: "gmail",
+            auth: {
+                user: "karthi533110@gmail.com",
+                pass: "ykpg vitu swwg fgqe",
+            },
+        });
+        const info = await transporter.sendMail({
+            from: req.body.Form,
+            to: req.body.To,
+            subject: req.body.Sub,
+            text: req.body.Body
+        })
+        res.status(200).json({ message: "Email send successFully" }).send()
+    }
+    catch (err) {
+        console.log(err)
+        res.status(500).json({ message: "Internal server error" }).send()
+    }
+})
+
 app.listen(3000, () => {
     console.log("server Running..")
 })
